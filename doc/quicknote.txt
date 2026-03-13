@@ -1,0 +1,44 @@
+*quicknote.txt* Quick Note Taking Plugin (English Version)
+
+INTRODUCTION                                     *quicknote-introduction*
+
+QuickNote is a minimalist Vim note-taking plugin that supports automatic naming and Markdown.
+Features include smart renaming, beautiful list display, and easy navigation.
+
+COMMANDS                                         *quicknote-commands*
+
+:QuickNoteNew
+    Create a new note. The first line content will be used as the filename summary.
+    Insert mode is enabled by default upon entering.
+
+:QuickNoteList
+    Open the note list window.
+
+CONFIGURATIONS                                   *quicknote-config*
+
+g:quicknote_path
+    Notes storage path. Default: '~/notes'
+
+g:quicknote_ext
+    File extension. Default: '.md'
+
+g:quicknote_auto_rename
+    Enable/disable automatic renaming based on first line. Default: 1 (enabled)
+
+g:quicknote_use_nerd_icons
+    Show nerd font icons in list. Default: 1 (enabled)
+
+g:quicknote_use_float
+    Use floating window for list (Neovim only). Default: 0 (disabled)
+
+LIST WINDOW KEYS                                 *quicknote-list-keys*
+
+In the list window, the following keys are available:
+
+<CR>       Open selected note
+d          Delete selected note
+r          Refresh the list
+q          Close the list window
+<Esc>      Close the list window
+
+vim:tw=78:ts=8:ft=help:norl:

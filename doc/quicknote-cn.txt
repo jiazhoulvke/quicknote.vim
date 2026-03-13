@@ -1,0 +1,44 @@
+*quicknote-cn.txt* 快速记笔记插件 (Chinese Version)
+
+INTRODUCTION                                     *quicknote-introduction*
+
+QuickNote 是一个极简的 Vim 笔记插件，支持自动命名和 Markdown。
+功能包括智能重命名、美化列表显示和便捷导航。
+
+COMMANDS                                         *quicknote-commands*
+
+:QuickNoteNew
+    创建一个新笔记。首行内容将作为文件名摘要。
+    进入后默认开启插入模式。
+
+:QuickNoteList
+    打开笔记列表窗口。
+
+CONFIGURATIONS                                   *quicknote-config*
+
+g:quicknote_path
+    笔记存储路径。默认: '~/notes'
+
+g:quicknote_ext
+    文件后缀名。默认: '.md'
+
+g:quicknote_auto_rename
+    根据首行内容启用/禁用自动重命名。默认: 1 (启用)
+
+g:quicknote_use_nerd_icons
+    在列表中显示 Nerd 字体图标。默认: 1 (启用)
+
+g:quicknote_use_float
+    使用浮动窗口显示列表 (仅 Neovim)。默认: 0 (禁用)
+
+列表窗口按键说明                                *quicknote-list-keys*
+
+在列表窗口中，以下按键可用：
+
+<CR>       打开选中的笔记
+d          删除选中的笔记
+r          刷新列表
+q          关闭列表窗口
+<Esc>      关闭列表窗口
+
+vim:tw=78:ts=8:ft=help:norl:
