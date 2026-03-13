@@ -1,4 +1,7 @@
-if exists('g:loaded_quicknote') | finish | endif
+if exists('g:loaded_quicknote')
+	finish
+endif
+
 let g:loaded_quicknote = 1
 
 let g:quicknote_path = get(g:, 'quicknote_path', expand('~/notes'))

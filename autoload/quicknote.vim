@@ -4,7 +4,6 @@ function! s:GenerateUniqueName(content)
     let l:title = substitute(a:content, '[^a-zA-Z0-9\u4e00-\u9fa5]', '', 'g')
     let l:title = strcharpart(l:title, 0, 20)
     let l:title = empty(l:title) ? "untitled" : l:title
-    
     let l:base_name = l:date . "-" . l:title
     let l:final_name = l:base_name . g:quicknote_ext
     let l:counter = 1
@@ -34,7 +33,7 @@ function! quicknote#NewNote()
     execute "edit " . fnameescape(l:tmp_path)
     setlocal filetype=markdown
     setlocal wrap
-    
+
     augroup QuickNoteBufferSync
         autocmd! * <buffer>
         autocmd BufWritePost <buffer> call quicknote#SyncFileName()
@@ -59,9 +58,9 @@ endfunction
 " 列表展示
 function! quicknote#ListNotes()
     let l:winid = bufwinid("QuickNote_List")
-    if l:winid != -1 
-        call win_gotoid(l:winid) 
-    else 
+    if l:winid != -1
+        call win_gotoid(l:winid)
+    else
         if g:quicknote_use_float == 1 && has('nvim')
             let l:w = float2nr(&columns * 0.7)
             let l:h = float2nr(&lines * 0.6)
@@ -88,7 +87,7 @@ function! quicknote#ListNotes()
     setlocal modifiable | silent! %d _
     let l:files = globpath(g:quicknote_path, "*" . g:quicknote_ext, 0, 1)
     call sort(l:files, {a, b -> getftime(b) - getftime(a)})
-    
+
     let l:lines = map(copy(l:files), {idx, val -> s:FormatListLine(fnamemodify(val, ":t"))})
     call setline(1, l:lines)
     let b:quicknote_raw_files = map(l:files, {idx, val -> fnamemodify(val, ":t")})
